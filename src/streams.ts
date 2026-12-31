@@ -6,8 +6,9 @@ import { FFmpegAdapter, MediaEngine } from '@yt-dlx/media'
 import { MP4BoxAdapter, StreamsEngine } from '@yt-dlx/streams'
 import { YtDlpDownloader, YtEngine } from '@yt-dlx/yt'
 
-import type { FragmentFromURLOptions } from './types'
+import type { FragmentFromURLOptions, Stream } from './types'
 import { bestQuality } from './utils'
+import { mkdir } from 'node:fs/promises'
 
 export async function fragmentFromURL (url: string, options: FragmentFromURLOptions) {
   const tmpDir = await mkdtemp(join(tmpdir(), 'yt-dlx-'))
@@ -27,4 +28,14 @@ export async function fragmentFromURL (url: string, options: FragmentFromURLOpti
   } finally {
     await rm(tmpDir, { recursive: true, force: true })
   }
+}
+
+export async function fragmentFromFile (file: string | Stream[], outputDirectory: string) {
+  const engine = new StreamsEngine({ adapter: new MP4BoxAdapter() })
+  const streams = typeof file === 'string'
+    ? [{ path: file, res: 'audio' }]
+    : file
+
+  await mkdir(outputDirectory, { recursive: true })
+  await engine.fragment(streams, outputDirectory)
 }
