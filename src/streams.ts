@@ -39,3 +39,9 @@ export async function fragmentFromFile (file: string | Stream[], outputDirectory
   await mkdir(outputDirectory, { recursive: true })
   await engine.fragment(streams, outputDirectory)
 }
+
+export async function getFormatsFromFile (file: string) {
+  const engine = new StreamsEngine({ adapter: new MP4BoxAdapter() })
+  const formats = await engine.getFormats(file)
+  return formats
+}

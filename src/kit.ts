@@ -1,6 +1,7 @@
-import { fragmentFromURL, fragmentFromFile } from './streams'
+import { fragmentFromURL, fragmentFromFile, getFormatsFromFile } from './streams'
 
 export const kit = {
   fragmentFromURL,
-  fragmentFromFile
+  fragmentFromFile,
+  getFormatsFromFile
 } as const
